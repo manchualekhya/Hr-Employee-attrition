@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Employee Attrition Predictor</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <h1>👩‍💼 Employee Attrition Prediction</h1>
+  <form action="/predict" method="POST">
+    <label>Age:</label>
+    <input type="number" name="Age" required>
+
+    <label>Monthly Income:</label>
+    <input type="number" name="MonthlyIncome" required>
+
+    <label>Distance From Home:</label>
+    <input type="number" name="DistanceFromHome" required>
+
+    <label>Job Role:</label>
+    <select name="JobRole">
+      <option value="Sales Executive">Sales Executive</option>
+      <option value="Research Scientist">Research Scientist</option>
+      <option value="Manager">Manager</option>
+      <option value="Laboratory Technician">Laboratory Technician</option>
+    </select>
+
+    <label>Over Time:</label>
+    <select name="OverTime">
+      <option value="Yes">Yes</option>
+      <option value="No">No</option>
+    </select>
+
+    <button type="submit">Predict</button>
+  </form>
+
+  {% if prediction %}
+  <div>
+    <h2>Result: {{ prediction }}</h2>
+    <p>Probability of leaving: {{ probability }}%</p>
+  </div>
+  {% endif %}
+</body>
+</html>
